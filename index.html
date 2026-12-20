@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ГРАНЬ — Детейлинг и оклейка авто</title>
+  <meta name="description" content="Оклейка авто полиуретановой плёнкой, полировка, керамика и химчистка салона. Онлайн-расчёт стоимости.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="На главную">
+        <span class="brand-mark" data-bind="brandName">ГРАНЬ</span>
+        <span class="brand-sub" data-bind="brandSub">Детейлинг</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Навигация">
+        <a href="#calculator">Калькулятор</a>
+        <a href="#before-after">До и после</a>
+        <a href="#packages">Пакеты</a>
+        <a href="#portfolio">Работы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-phone" data-bind-href="phoneHref" data-bind="phoneDisplay" href="tel:+77078421930">+7 (707) 842-19-30</a>
+        <a class="btn btn-outline btn-sm" href="#calculator">Рассчитать</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Меню" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#calculator">Калькулятор</a>
+      <a href="#before-after">До и после</a>
+      <a href="#packages">Пакеты</a>
+      <a href="#portfolio">Работы</a>
+      <a href="#contacts">Контакты</a>
+      <a class="mobile-nav-phone" data-bind-href="phoneHref" data-bind="phoneDisplay" href="tel:+77078421930">+7 (707) 842-19-30</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-media">
+        <img src="assets/hero-car.jpg" alt="Автомобиль в студии детейлинга">
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <h1>Оклейка плёнкой и детейлинг <span data-bind="cityPrepositional">в Алматы</span></h1>
+          <p class="hero-lead">
+            Клеим полиуретан с подворотом краёв, убираем паутинку и следы моек, приводим в порядок кожу и алькантару. Каждый вечер скидываем фото процесса в WhatsApp.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#calculator" class="btn btn-primary">Посчитать цену</a>
+            <a href="#" id="heroWhatsappBtn" class="btn btn-ghost" target="_blank" rel="noopener">Написать в WhatsApp</a>
+          </div>
+
+          <dl class="hero-facts">
+            <div>
+              <dt>5 лет</dt>
+              <dd>гарантия на плёнку и швы</dd>
+            </div>
+            <div>
+              <dt>Без стыков</dt>
+              <dd>подворачиваем края на деталях</dd>
+            </div>
+            <div>
+              <dt data-bind="yandexRating">5.0</dt>
+              <dd data-bind="yandexReviewsCount">164 отзыва в 2ГИС</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="calculator">
+      <div class="container">
+        <div class="section-head">
+          <h2>Расчёт цены и сроков</h2>
+          <p>Отметьте класс машины и нужные работы. Заявка сразу придёт мастеру со списком выбранных позиций.</p>
+        </div>
+
+        <div class="calc-layout">
+          <div class="calc-controls">
+            <div class="calc-group">
+              <div class="calc-step-title">Класс авто</div>
+              <div class="car-class-grid" id="carClassGrid" role="radiogroup" aria-label="Класс авто"></div>
+            </div>
+
+            <div class="calc-group">
+              <div class="calc-step-title">Услуги</div>
+              <div class="service-list" id="serviceList"></div>
+            </div>
+          </div>
+
+          <aside class="calc-summary" aria-live="polite">
+            <div class="summary-top">
+              <div class="summary-label">Ориентировочно</div>
+              <div class="summary-price" id="summaryPrice">0 ₸</div>
+              <div class="summary-meta">
+                <span>Срок: <strong id="summaryDays">0 дней</strong></span>
+                <span id="summaryCarClass">Седан / хэтчбек</span>
+              </div>
+            </div>
+
+            <ul class="summary-items" id="summaryItems"></ul>
+
+            <form class="quote-form" id="quoteForm" novalidate>
+              <div class="field">
+                <label for="carModelInput">Марка и модель</label>
+                <input type="text" id="carModelInput" name="carModel" placeholder="BMW X5 2023" autocomplete="off">
+              </div>
+
+              <div class="field">
+                <label for="phoneInput">Телефон или WhatsApp</label>
+                <input type="text" id="phoneInput" name="contact" placeholder="+7 (707) 000-00-00" required>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">Уточнить цену</button>
+              <p class="form-note">Обычно отвечаем за 10–15 минут в рабочее время.</p>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="before-after">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <h2>Полировка и керамика вживую</h2>
+            <p>Подвигайте ползунок: слева лак после обычных моек, справа тот же капот после полировки и двух слоёв керамики.</p>
+          </div>
+          <div class="compare-legend">
+            <span>Слева: до</span>
+            <span>Справа: после</span>
+          </div>
+        </div>
+
+        <div class="compare-stage" id="compareStage" tabindex="0" role="slider" aria-label="Сравнение до и после" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50">
+          <img class="compare-img compare-after" src="assets/after-paint.jpg" alt="Капот после полировки и керамики" draggable="false">
+          <div class="compare-before-wrap" id="compareBeforeWrap">
+            <img class="compare-img compare-before" src="assets/before-paint.jpg" alt="Капот до полировки со следами моек" draggable="false">
+          </div>
+
+          <span class="compare-tag compare-tag-left">До</span>
+          <span class="compare-tag compare-tag-right">После</span>
+
+          <div class="compare-handle" id="compareHandle" aria-hidden="true">
+            <div class="compare-line"></div>
+            <div class="compare-knob">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M7 6L3 10L7 14M13 6L17 10L13 14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="packages">
+      <div class="container">
+        <div class="section-head">
+          <h2>Пакеты услуг</h2>
+          <p>Арматурные работы, подготовка кузова и расходники уже включены в цену.</p>
+        </div>
+
+        <div class="packages-grid" id="packagesGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="portfolio">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <h2>Примеры работ</h2>
+            <p>Часть машин, которые недавно выехали из бокса.</p>
+          </div>
+
+          <div class="filter-tabs" id="portfolioFilters" role="tablist" aria-label="Фильтр работ">
+            <button type="button" class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">Все</button>
+            <button type="button" class="filter-tab" data-filter="ppf" role="tab" aria-selected="false">Оклейка</button>
+            <button type="button" class="filter-tab" data-filter="polish" role="tab" aria-selected="false">Полировка</button>
+            <button type="button" class="filter-tab" data-filter="interior" role="tab" aria-selected="false">Салон</button>
+          </div>
+        </div>
+
+        <div class="portfolio-grid" id="portfolioGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <h2>Отзывы и контакты</h2>
+          <p>Принимаем машины по записи, чтобы в боксе не было лишней пыли во время оклейки и сушки керамики.</p>
+        </div>
+
+        <div class="reviews-grid" id="reviewsGrid"></div>
+
+        <div class="contact-band">
+          <div class="contact-info">
+            <h3 data-bind="brandName">ГРАНЬ</h3>
+            <p class="contact-address" data-bind="address">пр. Аль-Фараби, 140А, бокс 4</p>
+            <p class="contact-hours" data-bind="workingHours">Ежедневно с 10:00 до 21:00</p>
+            <a class="contact-phone" data-bind-href="phoneHref" data-bind="phoneDisplay" href="tel:+77078421930">+7 (707) 842-19-30</a>
+          </div>
+
+          <div class="contact-actions">
+            <a href="#" id="contactWhatsappBtn" class="btn btn-primary" target="_blank" rel="noopener">Написать в WhatsApp</a>
+            <a href="#" id="contactTelegramBtn" class="btn btn-outline" target="_blank" rel="noopener">Написать в Telegram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span data-bind="brandName">ГРАНЬ</span>, <span data-bind="city">Алматы</span>
+      </div>
+      <div class="footer-note" data-bind="workingHours">Ежедневно с 10:00 до 21:00</div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
